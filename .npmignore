@@ -1,0 +1,23 @@
+# Python cache files
+python-server/__pycache__/
+python-server/**/*.pyc
+python-server/**/__pycache__/
+python-server/.env
+
+# Git files
+.git/
+.gitignore
+
+# Development files
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Test files
+test/
+tests/
+*.test.js
+
+# Documentation source
+docs/

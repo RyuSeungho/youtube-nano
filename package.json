@@ -1,0 +1,40 @@
+{
+  "name": "shorts-video-generator-mcp",
+  "version": "1.0.0",
+  "description": "YouTube Shorts video generation MCP server with Python backend",
+  "main": "index.js",
+  "bin": {
+    "shorts-video-mcp": "./bin/shorts-video-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "python-server/",
+    "package.json",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node bin/shorts-video-mcp.js",
+    "start": "node bin/shorts-video-mcp.js",
+    "dev": "node bin/shorts-video-mcp.js"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "youtube",
+    "shorts",
+    "ai",
+    "video",
+    "model-context-protocol"
+  ],
+  "author": "Shorts Video Generator Team",
+  "license": "MIT",
+  "dependencies": {
+    "cross-spawn": "^7.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/shorts-video-generator-mcp"
+  }
+}
