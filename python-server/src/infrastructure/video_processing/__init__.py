@@ -1,0 +1,3 @@
+"""
+Video processing infrastructure components.
+"""
