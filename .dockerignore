@@ -1,0 +1,36 @@
+# Development and test files
+test-*.py
+mcp-*.json
+*.tgz
+
+# Documentation
+*.md
+!README.md
+
+# Development dependencies
+node_modules/
+.git/
+.DS_Store
+
+# Logs and temporary files  
+logs/
+*.log
+*.tmp
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+.env.local
+.env.development
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python

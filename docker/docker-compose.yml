@@ -1,0 +1,54 @@
+
+services:
+  shorts-mcp-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: development
+    ports:
+      - "8080:8080"
+    environment:
+      - ENVIRONMENT=development
+      - LOG_LEVEL=DEBUG
+    env_file:
+      - ../.env
+    volumes:
+      - ../src:/app/src
+      - ../tests:/app/tests
+      - ../logs:/app/logs
+    restart: unless-stopped
+    depends_on:
+      - redis
+    networks:
+      - mcp-network
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - mcp-network
+
+  # Optional: Redis management UI
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    networks:
+      - mcp-network
+    profiles:
+      - tools
+
+volumes:
+  redis_data:
+
+networks:
+  mcp-network:
+    driver: bridge
